@@ -1,0 +1,48 @@
+<h1>Eventos Culturales</h1>
+
+<div class="botones">
+
+  <button (click)="filtrarCategoria('Todas')">
+    Todas
+  </button>
+
+  <button (click)="filtrarCategoria('Cine')">
+    Cine
+  </button>
+
+  <button (click)="filtrarCategoria('Teatro')">
+    Teatro
+  </button>
+
+  <button (click)="filtrarCategoria('Museo')">
+    Museo
+  </button>
+
+  <button (click)="filtrarCategoria('Aire Libre')">
+    Aire Libre
+  </button>
+
+</div>
+
+<div class="contenedor-eventos">
+
+  <div
+    class="card"
+    *ngFor="let evento of eventos">
+
+    <div
+      *ngIf="categoriaSeleccionada === 'Todas' || categoriaSeleccionada === evento.categoria">
+
+      <img [src]="evento.imagen">
+
+      <h2>{{ evento.nombre }}</h2>
+
+      <p>{{ evento.categoria }}</p>
+
+      <p>{{ evento.lugar }}</p>
+
+    </div>
+
+  </div>
+
+</div>
