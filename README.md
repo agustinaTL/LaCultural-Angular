@@ -45,7 +45,7 @@ Aplicación web desarrollada con Angular para explorar, publicar y gestionar eve
 1. Clonar el repositorio:
 
 ```bash
-git clone [https://github.com/agustinaTL/LaCultural-Angular.git]
+git clone https://github.com/agustinaTL/LaCultural-Angular.git
 ```
 
 2. Ingresar a la carpeta del proyecto:
@@ -70,8 +70,8 @@ Luego, abrir `http://localhost:4200/` en el navegador.
 
 ## Enlaces de entrega
 
-- Repositorio GitHub: [https://github.com/agustinaTL/LaCultural-Angular.git]
-- Proyecto editable en StackBlitz: [agregar enlace aquí]
+- Repositorio GitHub: [LaCultural-Angular](https://github.com/agustinaTL/LaCultural-Angular)
+- Proyecto editable en StackBlitz: [Abrir LaCultural en StackBlitz](https://stackblitz.com/github/agustinaTL/LaCultural-Angular)
 
 ## Datos del estudiante
 
