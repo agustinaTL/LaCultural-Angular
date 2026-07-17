@@ -1,0 +1,22 @@
+<div class="card" (click)="verDetalle.emit(evento)">
+
+  <button
+    class="card__fav"
+    [class.activo]="evento.favorito"
+    (click)="$event.stopPropagation(); toggleFavorito.emit(evento.id)">
+    {{ evento.favorito ? '★' : '☆' }}
+  </button>
+
+  <div class="card__img-wrap">
+    <img [src]="evento.imagen" [alt]="evento.nombre">
+    <div class="card__img-overlay"></div>
+  </div>
+
+  <div class="card__info">
+    <span class="card__categoria">{{ evento.categoria }}</span>
+    <h3>{{ evento.nombre }}</h3>
+    <p class="lugar">📍 {{ evento.lugar }}</p>
+    <p class="horario">🕐 {{ evento.horario }}</p>
+  </div>
+
+</div>

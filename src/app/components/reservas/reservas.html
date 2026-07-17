@@ -1,0 +1,186 @@
+<div class="reservas">
+
+  <header class="reservas__header">
+    <h1>🎟 Mis <em>Reservas</em></h1>
+    <p>Gestioná y pagá tus entradas</p>
+  </header>
+
+  @if (reservados.length === 0) {
+    <div class="reservas__vacio">
+      <span class="reservas__vacio-icon">🎟</span>
+      <p>No tenés reservas activas.</p>
+      <small>Explorá los eventos y reservá tu entrada.</small>
+    </div>
+  }
+
+  @if (reservados.length > 0) {
+    <div class="reservas__lista">
+
+      @for (evento of reservados; track evento.id) {
+
+        <div class="reserva-card">
+
+          <img [src]="evento.imagen" [alt]="evento.nombre">
+
+          <div class="reserva-card__info">
+            <span class="reserva-card__categoria">{{ evento.categoria }}</span>
+            <h3>{{ evento.nombre }}</h3>
+            <p>📍 {{ evento.lugar }}</p>
+            <p>🕐 {{ evento.horario }}</p>
+          </div>
+
+          <div class="reserva-card__acciones">
+
+            @if (!pagoSeleccionado || pagoSeleccionado !== evento.id) {
+              <div class="reserva-card__estado">
+                <span class="badge-reservado">✅ Reservado</span>
+
+                <button class="btn-pagar"
+                        (click)="abrirPago(evento.id)">
+                  Pagar entrada
+                </button>
+
+                <button class="btn-cancelar"
+                        (click)="eliminarReserva(evento.id)">
+                  Cancelar reserva
+                </button>
+              </div>
+            }
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+  }
+
+</div>
+
+@if (pagoSeleccionado !== null) {
+
+  <div class="modal-overlay" (click)="cerrarPago()">
+
+    <div class="modal-pago" (click)="$event.stopPropagation()">
+
+      <button class="modal-pago__close" (click)="cerrarPago()">✕</button>
+
+      <h2>Seleccioná tu método de pago</h2>
+
+      <p class="modal-pago__evento">
+        {{ getNombreEvento(pagoSeleccionado!) }}
+      </p>
+
+      @if (!metodoPago && !pagoConfirmado) {
+        <div class="metodos">
+
+          <button class="metodo-btn" (click)="metodoPago = 'tarjeta'">
+            <span class="metodo-btn__icon">💳</span>
+            <span>Tarjeta de crédito / débito</span>
+          </button>
+
+          <button class="metodo-btn" (click)="metodoPago = 'mercadopago'">
+            <span class="metodo-btn__icon">💙</span>
+            <span>Mercado Pago</span>
+          </button>
+
+          <button class="metodo-btn" (click)="metodoPago = 'transferencia'">
+            <span class="metodo-btn__icon">🏦</span>
+            <span>Transferencia bancaria</span>
+          </button>
+
+          <button class="metodo-btn" (click)="metodoPago = 'efectivo'">
+            <span class="metodo-btn__icon">💵</span>
+            <span>Efectivo en boletería</span>
+          </button>
+
+        </div>
+      }
+
+      @if (metodoPago === 'tarjeta' && !pagoConfirmado) {
+        <div class="form-pago">
+          <h3>Datos de la tarjeta</h3>
+
+          <input [(ngModel)]="datosTarjeta.numero"
+                 type="text"
+                 placeholder="1234 5678 9012 3456"
+                 maxlength="19">
+
+          <div class="form-pago__row">
+            <input [(ngModel)]="datosTarjeta.vencimiento"
+                   type="text"
+                   placeholder="MM/AA"
+                   maxlength="5">
+
+            <input [(ngModel)]="datosTarjeta.cvv"
+                   type="text"
+                   placeholder="CVV"
+                   maxlength="3">
+          </div>
+
+          <input [(ngModel)]="datosTarjeta.nombre"
+                 type="text"
+                 placeholder="Nombre en la tarjeta">
+
+          <button class="btn-confirmar"
+                  (click)="confirmarPago()">
+            Confirmar pago
+          </button>
+
+          <button class="btn-volver"
+                  (click)="metodoPago = null">
+            ← Otros métodos
+          </button>
+        </div>
+      }
+
+      @if (metodoPago === 'mercadopago' && !pagoConfirmado) {
+        <div class="form-pago instrucciones">
+          <div class="instruccion-icon">💙</div>
+          <h3>Mercado Pago</h3>
+          <p>Serás redirigido a Mercado Pago para completar el pago de forma segura.</p>
+          <button class="btn-confirmar mp" (click)="confirmarPago()">Ir a Mercado Pago →</button>
+          <button class="btn-volver" (click)="metodoPago = null">← Otros métodos</button>
+        </div>
+      }
+
+      @if (metodoPago === 'transferencia' && !pagoConfirmado) {
+        <div class="form-pago instrucciones">
+          <div class="instruccion-icon">🏦</div>
+          <h3>Transferencia bancaria</h3>
+          <p><strong>CBU:</strong> 0000003100050000000000</p>
+          <p><strong>Alias:</strong> LACULTURAL.PAGOS</p>
+          <p><strong>Titular:</strong> LaCultural S.A.</p>
+          <p class="nota">Enviá el comprobante a pagos@lacultural.com</p>
+          <button class="btn-confirmar" (click)="confirmarPago()">Ya transferí ✓</button>
+          <button class="btn-volver" (click)="metodoPago = null">← Otros métodos</button>
+        </div>
+      }
+
+      @if (metodoPago === 'efectivo' && !pagoConfirmado) {
+        <div class="form-pago instrucciones">
+          <div class="instruccion-icon">💵</div>
+          <h3>Efectivo en boletería</h3>
+          <p>Presentate con tu DNI en la boletería del evento <strong>30 minutos antes</strong> del inicio.</p>
+          <p class="nota">Tu reserva se mantiene hasta 15 minutos antes del evento.</p>
+          <button class="btn-confirmar" (click)="confirmarPago()">Entendido ✓</button>
+          <button class="btn-volver" (click)="metodoPago = null">← Otros métodos</button>
+        </div>
+      }
+
+      @if (pagoConfirmado) {
+        <div class="pago-exitoso">
+          <div class="pago-exitoso__icon">🎉</div>
+          <h3>¡Pago confirmado!</h3>
+          <p>Tu entrada para <strong>{{ getNombreEvento(pagoSeleccionado!) }}</strong> fue procesada.</p>
+          <p class="nota">Recibirás la confirmación en tu email.</p>
+          <button class="btn-confirmar" (click)="cerrarPago()">Cerrar</button>
+        </div>
+      }
+
+    </div>
+
+  </div>
+
+}

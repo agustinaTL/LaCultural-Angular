@@ -1,0 +1,101 @@
+<div class="event-list">
+
+  @if (mostrarToast) {
+    <div class="toast-evento">
+      🎉 ¡Hay nuevos eventos disponibles!
+    </div>
+  }
+
+  <header class="event-list__header">
+    <h1>Eventos <em>Culturales</em></h1>
+    <p>Descubrí lo que está pasando en tu ciudad</p>
+  </header>
+
+  <div class="carrusel-container">
+
+    <div class="categorias">
+      @for (cat of categorias; track cat) {
+        <button
+          class="cat-btn"
+          [class.activo]="categoriaSeleccionada === cat"
+          (click)="filtrar(cat)">
+          <span class="cat-btn__icon">{{ iconos[cat] }}</span>
+          <span class="cat-btn__label">{{ cat }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="carrusel-wrapper">
+      <button class="carrusel-arrow left" (click)="scrollIzq()">&#8592;</button>
+
+      <div class="carrusel" #carrusel>
+        @for (evento of eventosFiltrados; track evento.id) {
+          <div (click)="abrirDetalle(evento)" style="cursor: pointer;">
+            <app-event-card [evento]="evento"></app-event-card>
+          </div>
+        }
+      </div>
+
+      <button class="carrusel-arrow right" (click)="scrollDer()">&#8594;</button>
+    </div>
+
+  </div>
+
+</div>
+
+@if (eventoSeleccionado) {
+  <div class="modal-overlay" (click)="cerrarDetalle()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+
+      <button class="modal-close" (click)="cerrarDetalle()">✕</button>
+
+      <img [src]="eventoSeleccionado.imagen" alt="{{ eventoSeleccionado.nombre }}">
+
+      <div class="modal-info">
+
+        <span class="modal-categoria">{{ eventoSeleccionado.categoria }}</span>
+
+        <h2>{{ eventoSeleccionado.nombre }}</h2>
+
+        <p class="modal-lugar">📍 {{ eventoSeleccionado.lugar }}</p>
+        <p class="modal-horario">🕒 {{ eventoSeleccionado.horario }}</p>
+
+        <div class="modal-acciones">
+
+          <button
+            class="modal-fav"
+            [class.activo]="eventoSeleccionado.favorito"
+            (click)="eventosService.toggleFavorito(eventoSeleccionado.id)">
+            {{ eventoSeleccionado.favorito ? '★ En Favoritos' : '☆ Agregar a favoritos' }}
+          </button>
+
+          @if (!eventoSeleccionado.reservado) {
+            <button
+              class="modal-reservar"
+              (click)="eventosService.reservar(eventoSeleccionado.id)">
+              Reservar entrada
+            </button>
+          }
+
+          @if (eventoSeleccionado.reservado) {
+            <div class="modal-reservado">
+              <span>✓ Reservado</span>
+              <button (click)="eventosService.eliminarReserva(eventoSeleccionado.id)">
+                Cancelar
+              </button>
+            </div>
+          }
+
+          @if (eventoSeleccionado.creadoPorUsuario) {
+            <button
+              class="modal-eliminar"
+              (click)="eliminarEvento(eventoSeleccionado.id)">
+              🗑️ Eliminar evento
+            </button>
+          }
+
+        </div>
+      </div>
+    </div>
+  </div>
+}

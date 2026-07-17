@@ -1,0 +1,152 @@
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px; 
+  padding: 0 50px;
+  
+  background: rgba(5, 10, 22, 0.88);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.15);
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    cursor: default;
+  }
+
+  .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer; /* ← Esto transforma el cursor en una mano cliqueable */
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.02);
+    }
+  }
+  
+  .logo-img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    
+    // Le agregamos un pequeño brillo para que se "luzca" sobre el fondo oscuro
+    filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.3));
+  }
+
+  &__logo {
+    font-family: 'Playfair Display', serif;
+    // Subimos el tamaño del texto (de 1.45rem a 1.8rem)
+    font-size: 1.8rem; 
+    font-weight: 700;
+    color: #f8fafc;
+    letter-spacing: -0.5px;
+
+    em {
+      font-style: italic;
+      color: #fbbf24;
+      // Un pequeño resplandor al texto dorado
+      text-shadow: 0 0 15px rgba(251, 191, 36, 0.2); 
+    }
+  }
+
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    button {
+      background: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      color: #cbd5e1; /* Botones normales en gris claro */
+      padding: 7px 18px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        border-color: #fbbf24;
+        color: #fbbf24;
+        background: rgba(251, 191, 36, 0.08);
+      }
+    }
+
+    .btn-fav {
+      border-color: rgba(251, 191, 36, 0.4);
+      color: #fbbf24; /* Amarillo/Dorado */
+      &:hover { background: rgba(251, 191, 36, 0.15); border-color: #fbbf24; }
+    }
+
+    .btn-reservas {
+      border-color: rgba(167, 139, 250, 0.4);
+      color: #c084fc; /* Violeta claro */
+      &:hover { background: rgba(167, 139, 250, 0.15); border-color: #a78bfa; }
+    }
+
+    .btn-registro {
+      background: #fbbf24;
+      border-color: #fbbf24;
+      color: #0f172a; /* Texto oscuro para contrastar con el fondo amarillo */
+      font-weight: 600;
+      &:hover { background: #f59e0b; border-color: #f59e0b; color: #0f172a; }
+    }
+
+    .btn-salir {
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #f87171; /* Rojo suave */
+      &:hover { background: rgba(248, 113, 113, 0.15); }
+    }
+  }
+
+  &__usuario {
+    font-size: 0.85rem;
+    color: #94a3b8; /* Nombre de usuario legible */
+    padding: 0 8px;
+    font-style: italic;
+  }
+
+  .btn-notificacion {
+  position: relative;
+}
+
+  .badge-notificacion {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+
+    min-width: 18px;
+    height: 18px;
+
+    border-radius: 50%;
+
+    background: #e53935;
+    color: white;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 4px;
+  }
+
+.btn-crear {
+  border-color: rgba(74, 222, 128, .4) !important;
+  color: #4ade80 !important;
+
+  &:hover {
+    background: rgba(74,222,128,.12);
+  }
+}
+
+}

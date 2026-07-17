@@ -1,0 +1,35 @@
+<!-- navbar.html -->
+<nav class="navbar">
+  <div class="navbar__brand">
+    <div class="logo-container" routerLink="/eventos" role="button" tabindex="0">
+      <img src="/logo.png" alt="LaCultural Logo" class="logo-img">
+      <span class="navbar__logo">La<em>Cultural</em></span>
+    </div>
+  </div>
+
+  @if (authService.estaLogueado()) {
+    <div class="navbar__links">
+      <button routerLink="/eventos">Eventos</button>
+
+      <button class="btn-notificacion" title="Eventos nuevos creados por la comunidad" (click)="abrirNovedades()">
+        🔔
+        @if (cantidadNuevosEventos > 0) {
+          <span class="badge-notificacion">{{ cantidadNuevosEventos }}</span>
+        }
+      </button>
+
+      <button class="btn-crear" routerLink="/crear-evento">➕ Crear Evento</button>
+      <button class="btn-fav" routerLink="/favoritos">★ Favoritos</button>
+      <button class="btn-reservas" routerLink="/reservas">🎟 Reservas</button>
+
+      <span class="navbar__usuario">{{ authService.getNombre() }}</span>
+
+      <button class="btn-salir" (click)="salir()">Salir</button>
+    </div>
+  } @else {
+    <div class="navbar__links">
+      <button routerLink="/login">Ingresar</button>
+      <button class="btn-registro" routerLink="/register">Registrarse</button>
+    </div>
+  }
+</nav>

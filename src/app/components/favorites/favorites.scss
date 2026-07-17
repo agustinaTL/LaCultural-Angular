@@ -1,0 +1,60 @@
+.favorites {
+  padding: 48px 60px 80px;
+  min-height: calc(100vh - 80px);
+
+  &__header {
+    text-align: center;
+    margin-bottom: 48px;
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      color: #f0ece4;
+      margin-bottom: 10px;
+      text-shadow: 2px 4px 10px rgba(0,0,0,0.7);
+      
+      em { 
+        font-style: italic; 
+        color: #fbbf24; 
+        text-shadow: 0 0 15px rgba(251,191,36,0.3); 
+      }
+    }
+    
+   p {
+      color: #cbd5e1;
+      font-size: 1.25rem;      // ← era 1.1rem
+      font-weight: 700;         // ← agregá
+      text-shadow: 1px 2px 5px rgba(0,0,0,0.6);
+    }
+  }
+
+  &__vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 80px;
+    color: #94a3b8;
+    text-align: center;
+    
+    &-icon { font-size: 3.5rem; opacity: 0.4; }
+    p { font-size: 1.1rem; margin: 0; }
+    small { font-size: 0.85rem; opacity: 0.7; }
+  }
+}
+
+// Estilos de la grilla de las tarjetas del componente
+.favorites-grid {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 0 24px;
+  max-width: 1200px; 
+  margin: 0 auto;
+}
+
+
+.carrusel-wrapper { display: flex; justify-content: center; }
+.carrusel { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }

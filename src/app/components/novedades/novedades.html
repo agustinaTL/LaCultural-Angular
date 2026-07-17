@@ -1,0 +1,89 @@
+<div class="novedades">
+
+  <div class="novedades__header">
+    <h1>🔔 Eventos de la <em>Comunidad</em></h1>
+    <p>Eventos creados por otros usuarios de LaCultural</p>
+  </div>
+
+  @if (eventos.length === 0) {
+    <div class="novedades__empty">
+      <p>No hay eventos nuevos por el momento.</p>
+      <button (click)="irAEventos()">Ver todos los eventos</button>
+    </div>
+  }
+
+  <div class="novedades__grid">
+    @for (evento of eventos; track evento.id) {
+      <div class="novedad-card" (click)="abrirDetalle(evento)">
+        <img [src]="evento.imagen" [alt]="evento.nombre">
+        <div class="novedad-card__info">
+          <span class="novedad-card__categoria">{{ evento.categoria }}</span>
+          <h3>{{ evento.nombre }}</h3>
+          <p>📍 {{ evento.lugar }}</p>
+          <p>🕐 {{ evento.horario }}</p>
+        </div>
+      </div>
+    }
+  </div>
+
+</div>
+
+@if (eventoSeleccionado) {
+  <div class="modal-overlay" (click)="cerrarDetalle()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+
+      <button class="modal-close" (click)="cerrarDetalle()">✕</button>
+
+      <img [src]="eventoSeleccionado.imagen"
+           alt="{{ eventoSeleccionado.nombre }}">
+
+      <div class="modal-info">
+
+        <span class="modal-categoria">
+          {{ eventoSeleccionado.categoria }}
+        </span>
+
+        <h2>{{ eventoSeleccionado.nombre }}</h2>
+
+        <p class="modal-lugar">📍 {{ eventoSeleccionado.lugar }}</p>
+        <p class="modal-horario">🕒 {{ eventoSeleccionado.horario }}</p>
+
+        <div class="modal-acciones">
+
+          <button
+            class="modal-fav"
+            [class.activo]="eventoSeleccionado.favorito"
+            (click)="eventosService.toggleFavorito(eventoSeleccionado.id)">
+            {{ eventoSeleccionado.favorito ? '★ En Favoritos' : '☆ Agregar a favoritos' }}
+          </button>
+
+          @if (!eventoSeleccionado.reservado) {
+            <button
+              class="modal-reservar"
+              (click)="eventosService.reservar(eventoSeleccionado.id)">
+              Reservar entrada
+            </button>
+          }
+
+          @if (eventoSeleccionado.reservado) {
+            <div class="modal-reservado">
+              <span>✓ Reservado</span>
+              <button (click)="eventosService.eliminarReserva(eventoSeleccionado.id)">
+                Cancelar
+              </button>
+            </div>
+          }
+
+          @if (eventoSeleccionado.creadoPorUsuario) {
+            <button
+              class="modal-eliminar"
+              (click)="eliminarEvento(eventoSeleccionado.id)">
+              🗑️ Eliminar evento
+            </button>
+          }
+
+        </div>
+      </div>
+    </div>
+  </div>
+}

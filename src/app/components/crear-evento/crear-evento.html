@@ -1,0 +1,57 @@
+<div class="crear-evento">
+
+  <form class="formulario" [formGroup]="eventoForm" (ngSubmit)="guardarEvento()">
+
+    <p class="subtitulo">
+      Compartí gratuitamente tu evento cultural.
+    </p>
+
+    <label>Nombre del evento</label>
+    <input type="text" formControlName="nombre" placeholder="Ej: Festival de Jazz">
+    @if (nombre.invalid && nombre.touched) {
+      <small class="error-campo">El nombre debe tener al menos 3 caracteres.</small>
+    }
+
+    <label>Categoría</label>
+    <select formControlName="categoria">
+      <option value="Cine">Cine</option>
+      <option value="Teatro">Teatro</option>
+      <option value="Museo">Museo</option>
+      <option value="Aire Libre">Aire Libre</option>
+    </select>
+
+    <label>Lugar</label>
+    <input type="text" formControlName="lugar" placeholder="Ej: Teatro Municipal">
+    @if (lugar.invalid && lugar.touched) {
+      <small class="error-campo">El lugar es obligatorio.</small>
+    }
+
+    <label>Fecha y horario</label>
+    <input type="text" formControlName="horario" placeholder="Ej: Sáb 15 Ago · 20:00 hs">
+    @if (horario.invalid && horario.touched) {
+      <small class="error-campo">El horario es obligatorio.</small>
+    }
+
+    <label>Imagen del evento</label>
+    <input type="file" accept="image/*" (change)="onImagenSeleccionada($event)">
+
+    @if (imagenPreview) {
+      <div class="preview">
+        <img [src]="imagenPreview" alt="Vista previa">
+      </div>
+    }
+
+    @if (errorApi) {
+      <p class="auth-error">{{ errorApi }}</p>
+    }
+
+    <button
+      type="submit"
+      class="btn-guardar"
+      [disabled]="eventoForm.invalid || enviando">
+      {{ enviando ? 'Creando...' : 'Crear Evento' }}
+    </button>
+
+  </form>
+
+</div>

@@ -1,0 +1,90 @@
+.card {
+  position: relative;
+  width: 280px;
+  border-radius: 16px;
+  background: #211f1c;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border-color: rgba(232, 197, 71, 0.2);
+
+    .card__img-overlay { opacity: 0.3; }
+    img { transform: scale(1.04); }
+  }
+
+  &__img-wrap {
+    position: relative;
+    overflow: hidden;
+    height: 168px;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  &__img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(33, 31, 28, 0.8));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &__fav {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+    background: rgba(15, 14, 13, 0.7); /* Fondo inicial oscuro cuando NO es favorito */
+    border: 1px solid rgba(232, 197, 71, 0.4);
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    color: #a69c8c; /* Color de la estrella apagada */
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(4px);
+
+    /* CUANDO ESTÁ ACTIVO: Todo el círculo se vuelve amarillo */
+    &.activo {
+      background: #e8c547;       
+      border-color: #e8c547;     
+      color: #0f0e0d;            
+      box-shadow: 0 4px 10px rgba(232, 197, 71, 0.4); 
+      
+      
+      svg {
+        fill: #0f0e0d;          
+        stroke: #0f0e0d;      
+        stroke-width: 2px;      
+      }
+
+  
+      i, .fa-star {
+        color: #0f0e0d;        
+        -webkit-text-stroke: 0.5px #0f0e0d; 
+      }
+    }
+
+    &:hover { 
+      transform: scale(1.15);
+      
+      &.activo {
+        background: #f0d060;    
+      }
+    }
+  }
+}

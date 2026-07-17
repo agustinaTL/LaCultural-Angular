@@ -1,0 +1,48 @@
+<div class="favorites">
+  <header class="favorites__header">
+    <h1>★ Mis <em>Favoritos</em></h1>
+    <p>Elegí tus eventos favoritos</p>
+  </header>
+
+  @if (favoritos.length > 0) {
+    <div class="favorites-grid">
+      @for (evento of favoritos; track evento.id) {
+        <div (click)="abrirModal(evento)" style="cursor: pointer;">
+          <app-event-card [evento]="evento"></app-event-card>
+        </div>
+      }
+    </div>
+  }
+
+  @if (favoritos.length === 0) {
+    <div class="favorites__vacio">
+      <span class="favorites__vacio-icon">★</span>
+      <p>Todavía no tenés favoritos.</p>
+      <small>Explorá los eventos y agregá los que te gusten!</small>
+    </div>
+  }
+</div>
+
+@if (eventoSeleccionado) {
+  <div class="modal-overlay" (click)="cerrarModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="cerrarModal()">✕</button>
+
+      <img [src]="eventoSeleccionado.imagen" alt="{{ eventoSeleccionado.nombre }}">
+
+      <div class="modal-info">
+        <span class="modal-categoria">{{ eventoSeleccionado.categoria }}</span>
+        <h2>{{ eventoSeleccionado.nombre }}</h2>
+        <p class="modal-lugar">📍 {{ eventoSeleccionado.lugar }}</p>
+        <p class="modal-horario">🕒 {{ eventoSeleccionado.horario }}</p>
+
+        <div class="modal-acciones">
+          <button class="modal-fav activo"
+                  (click)="toggleFavorito(eventoSeleccionado.id); cerrarModal()">
+            ★ Quitar de Favoritos
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
